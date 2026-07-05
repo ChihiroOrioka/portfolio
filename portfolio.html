@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chihiro Orioka — Photography</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFFFFF;
+    --ink:#111111;
+    --ink-soft:#767676;
+    --line:#EBEBEB;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    font-weight:400;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{display:block;max-width:100%;}
+
+  /* header */
+  header{
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:100;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:22px 5vw;
+    background:rgba(255,255,255,0.92);
+    border-bottom:1px solid var(--line);
+  }
+  .logo{
+    font-size:15px;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .logo:focus-visible{outline:2px solid var(--ink);outline-offset:4px;}
+
+  /* hamburger button */
+  .menu-btn{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:5px;
+    width:32px;height:32px;
+    padding:0;
+    background:none;
+    border:none;
+    cursor:pointer;
+    z-index:201;
+  }
+  .menu-btn span{
+    width:22px;height:2px;
+    background:var(--ink);
+    display:block;
+    transition:transform .3s ease, opacity .3s ease;
+  }
+  .menu-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .menu-btn.open span:nth-child(2){opacity:0;}
+  .menu-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+  .menu-btn:focus-visible{outline:2px solid var(--ink);outline-offset:4px;}
+
+  /* sidebar nav */
+  .sidebar{
+    position:fixed;
+    top:0;left:0;bottom:0;
+    width:280px;
+    max-width:78vw;
+    background:#fff;
+    border-right:1px solid var(--line);
+    z-index:200;
+    transform:translateX(-100%);
+    transition:transform .35s cubic-bezier(.16,1,.3,1);
+    display:flex;
+    flex-direction:column;
+    gap:26px;
+    padding:100px 40px 40px;
+  }
+  .sidebar.open{transform:translateX(0);}
+  .sidebar a{
+    font-size:16px;
+    letter-spacing:0.01em;
+    color:var(--ink-soft);
+    transition:color .25s ease;
+  }
+  .sidebar a:hover{color:var(--ink);}
+  .sidebar a:focus-visible{outline:2px solid var(--ink);outline-offset:4px;}
+  .sidebar-backdrop{
+    position:fixed;inset:0;
+    background:rgba(0,0,0,0.25);
+    z-index:190;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .35s ease;
+  }
+  .sidebar-backdrop.open{opacity:1;pointer-events:auto;}
+
+  /* hero — plain crossfade, no copy */
+  .hero{
+    position:relative;
+    height:100svh;
+    overflow:hidden;
+  }
+  .hero-slide{
+    position:absolute;
+    inset:0;
+    width:100%;height:100%;
+    object-fit:cover;
+    opacity:0;
+    animation:heroFade 18s infinite;
+  }
+  .hero-slide:nth-child(1){animation-delay:0s;}
+  .hero-slide:nth-child(2){animation-delay:6s;}
+  .hero-slide:nth-child(3){animation-delay:12s;}
+  @keyframes heroFade{
+    0%{opacity:0;}
+    4%{opacity:1;}
+    30%{opacity:1;}
+    36%{opacity:0;}
+    100%{opacity:0;}
+  }
+
+  section{padding:100px 5vw;}
+  .section-head{
+    margin-bottom:40px;
+  }
+  .section-title{
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+
+  /* work grid — masonry wall, native aspect ratios, no cropping */
+  .grid{
+    column-count:5;
+    column-gap:3px;
+  }
+  .frame{
+    position:relative;
+    overflow:hidden;
+    cursor:pointer;
+    display:block;
+    break-inside:avoid;
+    margin-bottom:3px;
+    opacity:0;
+    transition:opacity .6s ease;
+  }
+  .frame.in{opacity:1;}
+  .frame img{
+    width:100%;height:auto;
+    display:block;
+    transition:transform .5s ease, opacity .3s ease;
+  }
+  .frame:hover img{transform:scale(1.04);opacity:0.9;}
+
+  /* about */
+  .about{
+    display:grid;
+    grid-template-columns:0.8fr 1.2fr;
+    gap:64px;
+    align-items:center;
+  }
+  .about img{
+    width:100%;
+    aspect-ratio:4/5;
+    object-fit:cover;
+  }
+  .about-text p{
+    font-size:15px;
+    line-height:1.9;
+    color:var(--ink-soft);
+    max-width:48ch;
+    margin-bottom:16px;
+  }
+  .about-text p:first-of-type{
+    font-size:19px;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+    line-height:1.55;
+    max-width:24ch;
+  }
+  .stats{
+    display:flex;
+    gap:40px;
+    margin-top:36px;
+    padding-top:24px;
+    border-top:1px solid var(--line);
+  }
+  .stat b{
+    display:block;
+    font-size:20px;
+    font-weight:600;
+  }
+  .stat span{
+    font-size:11px;
+    letter-spacing:0.04em;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+  }
+
+  /* contact / footer */
+  footer{
+    padding:100px 5vw 48px;
+    display:flex;
+    flex-direction:column;
+    gap:56px;
+  }
+  .contact-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:24px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:48px;
+  }
+  .contact-title{
+    font-weight:600;
+    letter-spacing:-0.02em;
+    font-size:clamp(28px,5vw,52px);
+    max-width:640px;
+    line-height:1.2;
+  }
+  .contact-email{
+    font-size:14px;
+    border-bottom:1px solid var(--ink);
+    padding-bottom:4px;
+    white-space:nowrap;
+    transition:opacity .25s ease;
+  }
+  .contact-email:hover{opacity:0.6;}
+  .foot-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:16px;
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+  .foot-links{display:flex;gap:28px;}
+  .foot-links a{color:var(--ink-soft);transition:color .25s ease;}
+  .foot-links a:hover{color:var(--ink);}
+
+  /* lightbox */
+  .lightbox{
+    position:fixed;
+    inset:0;
+    z-index:200;
+    background:rgba(0,0,0,0.95);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .3s ease;
+  }
+  .lightbox.open{opacity:1;pointer-events:auto;}
+  .lightbox img{
+    max-width:88vw;
+    max-height:82vh;
+    object-fit:contain;
+  }
+  .lightbox-close{
+    position:absolute;
+    top:24px;right:5vw;
+    color:#fff;
+    font-size:14px;
+    letter-spacing:0.04em;
+    cursor:pointer;
+  }
+
+  @media (max-width:860px){
+    .grid{column-count:3;}
+    .about{grid-template-columns:1fr;gap:32px;}
+    section{padding:72px 6vw;}
+    .sidebar{width:100%;max-width:100vw;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .frame, .frame img{transition:none;}
+    .frame{opacity:1;}
+    .hero-slide{animation:none;opacity:0;}
+    .hero-slide:first-child{opacity:1;}
+    .sidebar, .sidebar-backdrop, .menu-btn span{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#top" class="logo">Chihiro Orioka</a>
+  <button class="menu-btn" id="menuBtn" aria-label="メニューを開く" aria-expanded="false" aria-controls="sidebar">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+<nav class="sidebar" id="sidebar">
+  <a href="#work">work</a>
+  <a href="#about">about</a>
+  <a href="#contact">contact</a>
+</nav>
+
+<div id="top" class="hero">
+  <img class="hero-slide" src="portfolio-images/hero.jpg" alt="夕暮れの空に太陽が沈む瞬間、街並みのシルエット">
+  <img class="hero-slide" src="portfolio-images/hero-2.jpg" alt="夕焼けに輝く川面と流れる水の反射">
+  <img class="hero-slide" src="portfolio-images/hero-3.jpg" alt="屋上から見た夕暮れの街並みと高層ビル群のシルエット">
+</div>
+
+<section id="work">
+  <div class="section-head">
+    <div class="section-title">Works</div>
+  </div>
+
+  <div class="grid">
+    <div class="frame">
+      <img src="portfolio-images/work-001.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-002.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-003.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-004.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-005.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-006.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-007.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-008.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-009.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-010.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-011.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-012.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-013.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-014.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-015.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-016.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-017.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-018.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-019.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-020.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-021.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-022.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-023.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-024.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-025.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-026.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-027.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-028.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-029.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-030.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-031.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-032.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-033.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-034.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-035.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-036.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-037.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-038.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-039.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-040.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-041.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-042.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-043.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-044.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-045.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-046.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-047.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-048.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-049.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-050.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-051.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-052.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-053.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-054.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-055.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-056.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-057.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-058.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-059.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-060.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-061.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-062.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-063.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-064.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-065.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-066.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-067.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-068.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-069.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-070.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-071.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-072.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-073.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-074.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-075.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-076.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-077.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-078.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-079.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-080.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-081.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-082.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-083.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-084.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-085.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-086.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-087.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-088.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-089.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-090.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-091.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-092.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-093.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-094.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-095.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-096.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-097.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-098.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-099.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-100.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-101.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-102.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-103.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-104.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-105.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-106.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-107.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-108.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-109.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-110.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-111.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-112.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-113.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-114.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-115.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-116.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-117.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-118.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-119.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-120.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-121.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-122.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-123.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-124.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-125.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-126.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-127.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-128.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-129.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-130.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-131.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-132.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-133.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-134.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-135.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-136.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-137.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-138.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-139.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-140.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-141.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-142.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-143.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-144.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-145.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-146.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-147.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-148.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-149.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-150.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-151.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-152.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-153.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-154.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-155.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-156.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-157.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-158.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-159.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-160.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-161.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-162.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-163.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-164.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-165.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-166.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-167.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-168.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-169.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-170.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-171.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-172.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-173.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-174.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-175.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-176.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-177.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-178.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-179.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-180.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-181.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-182.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-183.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-184.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-185.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-186.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-187.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-188.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-189.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-190.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-191.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-192.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-193.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-194.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-195.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-196.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-197.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-198.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-199.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-200.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-201.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-202.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-203.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-204.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-205.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-206.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-207.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-208.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-209.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-210.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-211.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-212.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-213.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-214.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-215.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-216.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-217.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-218.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-219.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-220.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-221.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-222.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-223.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-224.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-225.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-226.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-227.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-228.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-229.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-230.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-231.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-232.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-233.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-234.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-235.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-236.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-237.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-238.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-239.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-240.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-241.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-242.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-243.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-244.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-245.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-246.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+    <div class="frame">
+      <img src="portfolio-images/work-247.jpg" alt="スナップ写真" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <img src="portfolio-images/about.jpg" alt="朝の光が差し込む部屋で身支度をする人物の後ろ姿">
+  <div class="about-text">
+    <p>光が来るまで、ただ待つこと。それが仕事のほとんどだと思っている。</p>
+    <p>東京を拠点に活動する写真家。人と風景の境目にある、ささやかな瞬間を35mmフィルムで記録しています。広告写真の仕事を経て、2021年より個人シリーズの制作を開始。国内外のグループ展に参加。</p>
+    <p>撮影のご依頼、展示のお問い合わせは下記メールまで。作品の使用許諾については個別にご相談ください。</p>
+    <div class="stats">
+      <div class="stat"><b>07</b><span>Exhibitions</span></div>
+      <div class="stat"><b>120+</b><span>Rolls Shot</span></div>
+      <div class="stat"><b>2021</b><span>Since</span></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="contact-top">
+    <div class="contact-title">お仕事のご相談、お気軽にどうぞ。</div>
+    <a class="contact-email" href="mailto:hello@mikasato.example">hello@mikasato.example</a>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 Chihiro Orioka. All photographs reserved.</span>
+    <div class="foot-links">
+      <a href="#">Instagram</a>
+      <a href="#">Are.na</a>
+      <a href="#top">Top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <span class="lightbox-close" id="lightboxClose">close ✕</span>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const sidebar = document.getElementById('sidebar');
+  const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+
+  function toggleMenu(open){
+    const isOpen = open !== undefined ? open : !sidebar.classList.contains('open');
+    sidebar.classList.toggle('open', isOpen);
+    sidebarBackdrop.classList.toggle('open', isOpen);
+    menuBtn.classList.toggle('open', isOpen);
+    menuBtn.setAttribute('aria-expanded', String(isOpen));
+  }
+  menuBtn.addEventListener('click', ()=>toggleMenu());
+  sidebarBackdrop.addEventListener('click', ()=>toggleMenu(false));
+  sidebar.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=>toggleMenu(false)));
+  document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') toggleMenu(false); });
+
+  const frames = document.querySelectorAll('.frame');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:0.1});
+  frames.forEach(f=>io.observe(f));
+
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxClose = document.getElementById('lightboxClose');
+
+  frames.forEach(f=>{
+    f.addEventListener('click', ()=>{
+      const img = f.querySelector('img');
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightbox.classList.add('open');
+    });
+  });
+  function closeLightbox(){ lightbox.classList.remove('open'); }
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e)=>{ if(e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeLightbox(); });
+</script>
+
+</body>
+</html>
